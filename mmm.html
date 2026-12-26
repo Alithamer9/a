@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Video.js Player</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+    }
+
+    video-player {
+      display: block;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <video-player>
+    <video-skin style="
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      --media-controls-before-start: visible;
+    ">
+
+      <hlsjs-video
+        src="https://ahmed-tv.zneelman.win/proxy.php?stream=1&u=aHR0cHM6Ly96bmV3LWNhcm9weDEuZ2VuLWNkbi1ha2FtYWl6ZC5zYnMvYjFfMTA4MC90cmFja3MtdjFhMS9tb25vLmpzb24_dG9rZW49OTYzMTZkNzIzNTM4NmU1M2M1OWM1MmRmNjE0MTdhNDcmaXA9MmEwMiUzQWMyMDclM0EyMzYzJTNBNjA4NSUzQSUzQTE&sig=af42baf658239b370127a730e4d9a0f666b9e96e5383b895577eaa579f8a0ce9&ua=Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F158.0.0.0%20Safari%2F537.32&ref="
+        playsinline>
+      </hlsjs-video>
+
+      <google-cast></google-cast>
+
+    </video-skin>
+  </video-player>
+
+  <script type="module"
+    src="https://cdn.jsdelivr.net/npm/@videojs/cdn@10.10.0/video.js">
+  </script>
+
+  <script type="module"
+    src="https://cdn.jsdelivr.net/npm/@videojs/cdn@10.10.0/media/hlsjs-video.js">
+  </script>
+
+  <script type="module"
+    src="https://cdn.jsdelivr.net/npm/@videojs/cdn@10.10.0/extensions/google-cast.js">
+  </script>
+
+</body>
+</html>
