@@ -1,27 +1,136 @@
-<div style="position:relative;width:100%;background:#000;">
 
-  <div style="
-    position:absolute;
-    top:12px;
-    right:12px;
-    z-index:10;
-    pointer-events:none;
-  ">
-    <img
-      src="https://i.ibb.co/Cp1yXqYr/IMG-0991.png"
-      style="width:65px;height:auto;object-fit:contain;"
-    >
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+
+<title>AliThamer900</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+}
+
+.player {
+  position: relative;
+  width: 100%;
+  background: #000;
+}
+
+.logo {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.logo img {
+  width: 65px;
+  height: auto;
+  object-fit: contain;
+}
+
+iframe {
+  display: block;
+  width: 100%;
+  height: 500px;
+  border: 0;
+}
+
+#rotateBtn {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  background: #311361;
+  color: #fff;
+  border: 2px solid #e95945;
+  border-radius: 30px;
+  padding: 12px 25px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity .4s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="player">
+
+  <div class="logo">
+    <img src="https://i.ibb.co/Cp1yXqYr/IMG-0991.png">
   </div>
 
   <iframe
     src="https://12027.publicvm.com/splayer/Live1.php"
-    width="100%"
-    height="500"
-    frameborder="0"
     allowfullscreen
     sandbox="allow-same-origin allow-scripts allow-forms"
-    referrerpolicy="no-referrer"
-    style="display:block;border:0;"
-  ></iframe>
+    referrerpolicy="no-referrer">
+  </iframe>
+
+  <button id="rotateBtn" onclick="rotateScreen()">
+    ⛶ تدوير الشاشة
+  </button>
 
 </div>
+
+<script>
+const rotateBtn = document.getElementById('rotateBtn');
+let hideTimer;
+let fadeTimer;
+
+function showRotateButton() {
+  clearTimeout(hideTimer);
+  clearTimeout(fadeTimer);
+
+  rotateBtn.style.display = 'block';
+
+  requestAnimationFrame(() => {
+    rotateBtn.style.opacity = '1';
+  });
+
+  hideTimer = setTimeout(() => {
+    rotateBtn.style.opacity = '0';
+
+    fadeTimer = setTimeout(() => {
+      rotateBtn.style.display = 'none';
+    }, 400);
+
+  }, 5000);
+}
+
+function rotateScreen() {
+  const player = document.querySelector('.player');
+
+  if (player.requestFullscreen) {
+    player.requestFullscreen().then(() => {
+      if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('landscape').catch(() => {});
+      }
+    }).catch(() => {});
+  }
+
+  showRotateButton();
+}
+
+document.addEventListener('touchstart', showRotateButton);
+document.addEventListener('click', showRotateButton);
+
+showRotateButton();
+</script>
+
+</body>
+</html>
