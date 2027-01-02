@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<title>AliThamer900</title>
+
+<script>
+// روابط السيرفرات - أضف روابطك هنا
+const servers = [
+  { name: "بي إن سبورت 1", url: "https://912acsss8af382.siiir.online/playervv5.php?match=4741921&key=298a5fb08863d3e7ec37e2ded1df0ee3&app=1" },
+  { name: "بي إن سبورت 2", url: "" },
+  { name: "بي إن سبورت 3", url: "https://912acsss8af382.siiir.online/playervv5.php?match=4750733&key=298a5fb08863d3e7ec37e2ded1df0ee3&app=1" },
+  { name: "بي إن سبورت 4", url: "" },
+  { name: "بي إن سبورت 5", url: "" },
+  { name: "بي إن سبورت 6", url: "https://912acsss8af382.siiir.online/playervv5.php?match=4735165&key=298a5fb08863d3e7ec37e2ded1df0ee3&app=1" },
+  { name: "بي إن سبورت 7", url: "" },
+  { name: "بي إن سبورت 8", url: "" },
+  { name: "بي إن سبورت 9", url: "" }
+];
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marhey:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "Marhey", sans-serif !important;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+}
+
+/* المشغل */
+.player {
+  position: relative;
+  width: 100%;
+  background: #000;
+}
+
+.logo {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.logo img {
+  width: 65px;
+}
+
+iframe {
+  display: block;
+  width: 100%;
+  height: 500px;
+  border: 0;
+  background: #000;
+}
+
+/* زر التدوير */
+#rotateBtn {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  background: #311361;
+  color: #fff;
+  border: 2px solid #e95945;
+  border-radius: 30px;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity .4s;
+}
+
+/* قائمة السيرفرات */
+.servers-section {
+  background: #000;
+  padding: 12px;
+}
+
+.servers-title {
+  color: #fff;
+  font-size: 15px;
+  text-align: center;
+  margin: 0 0 12px;
+}
+
+.servers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.server-btn {
+  background: #311361;
+  color: #fff;
+  border: 1.5px solid #e95945;
+  border-radius: 9px;
+  padding: 12px 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.server-btn.active {
+  background: #e95945;
+  border-color: #fff;
+  color: #fff;
+}
+
+.server-btn:active {
+  transform: scale(.96);
+}
+
+/* نافذة تيليجرام */
+.telegram-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background: rgba(0,0,0,.85);
+}
+
+.telegram-box {
+  width: 100%;
+  max-width: 280px;
+  padding: 15px;
+  text-align: center;
+  color: #fff;
+  background: #311361;
+  border: 2px solid #e95945;
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.5);
+  animation: popup .3s ease;
+}
+
+@keyframes popup {
+  from { opacity: 0; transform: scale(.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.telegram-icon img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.telegram-box h3 {
+  margin: 7px 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.telegram-box p {
+  margin: 5px 0 12px;
+  color: #e5e5e5;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.join-btn,
+.later-btn {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.join-btn {
+  margin-bottom: 8px;
+  background: #e95945;
+  color: #fff;
+  text-decoration: none;
+  border: 0;
+}
+
+.later-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.4);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- نافذة تيليجرام -->
+<div class="telegram-overlay" id="telegramPopup">
+  <div class="telegram-box">
+
+    <div class="telegram-icon">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram">
+    </div>
+
+    <h3>انضم إلى قناتنا على تيليجرام</h3>
+
+    <p>
+      تابع آخر الأخبار والمباريات والروابط الجديدة عبر قناتنا الرسمية.
+    </p>
+
+    <a class="join-btn" href="https://t.me/AliThamer900" target="_blank" rel="noopener noreferrer">
+      الانضمام للقناة
+    </a>
+
+    <button class="later-btn" onclick="closeTelegram()">
+      لاحقاً
+    </button>
+
+  </div>
+</div>
+
+<!-- المشغل -->
+<div class="player">
+
+  <div class="logo">
+    <img src="https://i.ibb.co/Cp1yXqYr/IMG-0991.png" alt="AliThamer900">
+  </div>
+
+  <iframe
+    id="streamFrame"
+    allowfullscreen
+    sandbox="allow-same-origin allow-scripts allow-forms"
+    referrerpolicy="no-referrer">
+  </iframe>
+
+  <button id="rotateBtn" onclick="rotateScreen()">
+    ⛶ تدوير الشاشة
+  </button>
+
+</div>
+
+<!-- السيرفرات -->
+<div class="servers-section">
+
+  <h3 class="servers-title">اختر سيرفر المشاهدة</h3>
+
+  <div class="servers-grid" id="serversGrid"></div>
+
+</div>
+
+<script>
+
+// تحميل السيرفرات
+const frame = document.getElementById("streamFrame");
+const grid = document.getElementById("serversGrid");
+
+function loadServer(index) {
+
+  const server = servers[index];
+
+  if (!server || !server.url.trim()) {
+    alert("رابط هذا السيرفر غير مضاف بعد");
+    return;
+  }
+
+  frame.src = server.url;
+
+  document.querySelectorAll(".server-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  const selected = document.querySelector(`[data-server="${index}"]`);
+
+  if (selected) {
+    selected.classList.add("active");
+  }
+}
+
+// إنشاء الأزرار التسعة
+servers.forEach((server, index) => {
+
+  const button = document.createElement("button");
+
+  button.className = "server-btn";
+  button.textContent = server.name;
+  button.dataset.server = index;
+
+  button.onclick = () => loadServer(index);
+
+  grid.appendChild(button);
+
+});
+
+// تشغيل السيرفر الأول
+loadServer(0);
+
+
+// زر التدوير
+const rotateBtn = document.getElementById("rotateBtn");
+
+let hideTimer, fadeTimer;
+
+function showRotateButton() {
+
+  clearTimeout(hideTimer);
+  clearTimeout(fadeTimer);
+
+  rotateBtn.style.display = "block";
+  rotateBtn.style.opacity = "1";
+
+  hideTimer = setTimeout(() => {
+
+    rotateBtn.style.opacity = "0";
+
+    fadeTimer = setTimeout(() => {
+      rotateBtn.style.display = "none";
+    }, 400);
+
+  }, 5000);
+}
+
+function rotateScreen() {
+
+  const player = document.querySelector(".player");
+
+  if (player.requestFullscreen) {
+
+    player.requestFullscreen().then(() => {
+
+      if (screen.orientation?.lock) {
+        screen.orientation.lock("landscape").catch(() => {});
+      }
+
+    }).catch(() => {});
+
+  }
+
+  showRotateButton();
+}
+
+document.addEventListener("touchstart", showRotateButton);
+document.addEventListener("click", showRotateButton);
+
+showRotateButton();
+
+
+// إغلاق نافذة تيليجرام
+function closeTelegram() {
+  document.getElementById("telegramPopup").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
