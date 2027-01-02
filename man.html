@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -21,14 +21,13 @@
   font-family:"Marhey",sans-serif !important;
 }
 
-html, body {
+html,body {
   width:100%;
   height:100%;
   margin:0;
   padding:0;
   overflow:hidden;
   background:#000;
-  font-family:"Marhey",sans-serif;
 }
 
 .video-container {
@@ -70,15 +69,13 @@ html, body {
   right:15px;
   width:60px;
   height:auto;
-  z-index:2147483645;
+  z-index:1000;
   opacity:.85;
   pointer-events:none;
   display:block !important;
-  visibility:visible !important;
 }
 
 .error-message {
-  font-family:"Marhey",sans-serif !important;
   font-size:20px;
   font-weight:700;
   color:red;
@@ -99,19 +96,16 @@ html, body {
   height:100% !important;
 }
 
-/* خط المشغل */
 .jwplayer,
 .jwplayer *,
 .jwplayer button,
 .jwplayer .jw-text,
 .jwplayer .jw-tooltip,
 .jwplayer .jw-settings-menu,
-.jwplayer .jw-settings-content-item,
-.jwplayer .jw-reset {
+.jwplayer .jw-settings-content-item {
   font-family:"Marhey",sans-serif !important;
 }
 
-/* أزرار التحكم */
 .jw-controlbar .jw-button-container {
   display:flex !important;
   justify-content:center !important;
@@ -136,7 +130,6 @@ html, body {
   padding:5px !important;
 }
 
-/* الوضع العمودي */
 @media screen and (orientation:portrait) {
   .jw-controlbar .jw-button-container {
     justify-content:center !important;
@@ -152,32 +145,30 @@ html, body {
   }
 }
 
-/* =========================
-   نافذة تيليجرام
-========================= */
+/* نافذة تيليجرام */
 
 .telegram-overlay {
   position:fixed;
   inset:0;
   z-index:2147483647;
-  display:none;
+  display:flex;
   align-items:center;
   justify-content:center;
   padding:15px;
-  background:rgba(0,0,0,.85);
+  background:rgba(0,0,0,.88);
 }
 
 .telegram-box {
   width:100%;
   max-width:280px;
-  padding:15px;
+  padding:16px;
   text-align:center;
   color:#fff;
   background:#311361;
   border:2px solid #e95945;
   border-radius:15px;
-  box-shadow:0 8px 30px rgba(0,0,0,.5);
-  animation:telegramPopup .3s ease;
+  box-shadow:0 8px 30px rgba(0,0,0,.6);
+  animation:telegramPopup .25s ease;
 }
 
 @keyframes telegramPopup {
@@ -185,7 +176,6 @@ html, body {
     opacity:0;
     transform:scale(.85);
   }
-
   to {
     opacity:1;
     transform:scale(1);
@@ -193,29 +183,29 @@ html, body {
 }
 
 .telegram-icon img {
-  width:30px;
-  height:30px;
+  width:38px;
+  height:38px;
   object-fit:contain;
 }
 
 .telegram-box h3 {
-  margin:7px 0;
+  margin:8px 0;
   font-size:15px;
   font-weight:600;
 }
 
 .telegram-box p {
-  margin:5px 0 12px;
-  color:#e5e5e5;
+  margin:6px 0 14px;
+  color:#eee;
   font-size:11px;
-  line-height:1.8;
+  line-height:1.9;
 }
 
 .join-btn,
 .later-btn {
   display:block;
   width:100%;
-  padding:9px;
+  padding:10px;
   border-radius:8px;
   font-size:12px;
   font-weight:600;
@@ -233,30 +223,14 @@ html, body {
 .later-btn {
   background:transparent;
   color:#fff;
-  border:1px solid rgba(255,255,255,.4);
+  border:1px solid rgba(255,255,255,.5);
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- شعار القناة -->
-<img
-  id="overlay-logo"
-  src="https://i.ibb.co/Cp1yXqYr/IMG-0991.png"
-  alt="Ali Thamer"
->
-
-<!-- المشغل -->
-<div class="video-container" id="videoContainer">
-  <div id="player"></div>
-  <div class="error-message" id="errorMessage">
-    لا يوجد بث حاليًا
-  </div>
-</div>
-
-<!-- نافذة تيليجرام -->
+<!-- نافذة تيليجرام تظهر فور دخول الصفحة -->
 <div class="telegram-overlay" id="telegramPopup">
 
   <div class="telegram-box">
@@ -286,16 +260,31 @@ html, body {
     </button>
 
   </div>
+</div>
 
+<!-- شعار القناة -->
+<img
+  id="overlay-logo"
+  src="https://i.ibb.co/Cp1yXqYr/IMG-0991.png"
+  alt="Ali Thamer">
+
+<!-- المشغل -->
+<div class="video-container" id="videoContainer">
+  <div id="player"></div>
+
+  <div class="error-message" id="errorMessage">
+    لا يوجد بث حاليًا
+  </div>
 </div>
 
 <script>
 
-/* =========================
-   إعدادات JW Player
-========================= */
+/* إغلاق نافذة تيليجرام */
+function closeTelegram() {
+  document.getElementById("telegramPopup").style.display = "none";
+}
 
-jwplayer.key = 'XSuP4qMl+9tK17QNb+4+th2Pm9AWgMO/cYH8CI0HGGr7bdjo';
+/* إعداد المشغل */
 
 document.addEventListener("DOMContentLoaded", function() {
 
@@ -305,7 +294,9 @@ document.addEventListener("DOMContentLoaded", function() {
   let isExpanded = false;
   let soundActivated = false;
 
-  var player = jwplayer("player").setup({
+  jwplayer.key = 'ضع_مفتاح_JW_PLAYER_الخاص_بك';
+
+  const player = jwplayer("player").setup({
 
     playlist: [{
       sources: [{
@@ -316,18 +307,13 @@ document.addEventListener("DOMContentLoaded", function() {
 
     width:"100%",
     height:"100%",
-
     autostart:true,
     controls:true,
-
     mute:true,
     volume:100,
-
     stretching:"fill",
-
     cast:{},
     sharing:{},
-
     playbackRateControls:true,
     playbackRates:[0.5,1,1.25,1.5,2]
 
@@ -349,7 +335,6 @@ document.addEventListener("DOMContentLoaded", function() {
       isExpanded ? "contain" : "fill",
       "important"
     );
-
   }
 
   /* ملء الشاشة */
@@ -372,31 +357,20 @@ document.addEventListener("DOMContentLoaded", function() {
     } catch(error) {
       console.log("Fullscreen requires user interaction");
     }
-
   }
 
-  openFullscreen();
-
-  window.addEventListener("load",function() {
-    setTimeout(openFullscreen,300);
-  });
-
-  /* أول تفاعل */
+  /* الصوت عند أول تفاعل */
 
   function firstInteraction() {
 
     if (!soundActivated) {
-
       soundActivated = true;
-
       player.setVolume(100);
       player.setMute(false);
       player.play();
-
     }
 
     openFullscreen();
-
   }
 
   document.addEventListener("touchstart",firstInteraction,{
@@ -418,7 +392,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
         openFullscreen();
         setVideoSize();
-
         player.play();
 
         if (soundActivated) {
@@ -427,9 +400,7 @@ document.addEventListener("DOMContentLoaded", function() {
         }
 
       },500);
-
     }
-
   }
 
   window.addEventListener("orientationchange",handleOrientation);
@@ -441,8 +412,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     const fsElement =
       document.fullscreenElement ||
-      document.webkitFullscreenElement ||
-      document.mozFullScreenElement;
+      document.webkitFullscreenElement;
 
     if (fsElement) {
 
@@ -455,7 +425,6 @@ document.addEventListener("DOMContentLoaded", function() {
       if (logo.parentElement !== document.body) {
         document.body.appendChild(logo);
       }
-
     }
 
     logo.style.position="fixed";
@@ -464,12 +433,11 @@ document.addEventListener("DOMContentLoaded", function() {
     logo.style.right="15px";
     logo.style.width="60px";
     logo.style.height="auto";
-    logo.style.zIndex="2147483645";
+    logo.style.zIndex="1000";
     logo.style.display="block";
     logo.style.visibility="visible";
     logo.style.opacity=".85";
     logo.style.pointerEvents="none";
-
   }
 
   document.addEventListener("fullscreenchange",function() {
@@ -493,14 +461,10 @@ document.addEventListener("DOMContentLoaded", function() {
     expandSvg,
     "تكبير وتصغير العرض",
     function() {
-
       isExpanded = !isExpanded;
-
       setVideoSize();
-
       setTimeout(setVideoSize,100);
       setTimeout(setVideoSize,300);
-
     },
     "expandButton"
   );
@@ -509,12 +473,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
   player.on("ready",function() {
 
-    console.log("تم تحميل المشغل بنجاح");
-
     moveLogo();
-
     isExpanded = false;
-
     setVideoSize();
 
     player.setVolume(100);
@@ -536,40 +496,11 @@ document.addEventListener("DOMContentLoaded", function() {
     document.getElementById("errorMessage").style.display="block";
   });
 
-  /* منع قائمة الزر الأيمن */
+  /* منع القائمة بالزر الأيمن */
 
   document.addEventListener("contextmenu",function(e) {
     e.preventDefault();
   });
-
-  document.addEventListener("keydown",function(e) {
-
-    if (
-      e.ctrlKey &&
-      ["KeyC","KeyX","KeyS","KeyU"].includes(e.code)
-    ) {
-      e.preventDefault();
-    }
-
-  });
-
-});
-
-/* =========================
-   نافذة تيليجرام
-========================= */
-
-function closeTelegram() {
-  document.getElementById("telegramPopup").style.display="none";
-}
-
-window.addEventListener("load",function() {
-
-  setTimeout(function() {
-
-    document.getElementById("telegramPopup").style.display="flex";
-
-  },1000);
 
 });
 
